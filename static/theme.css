@@ -1,0 +1,164 @@
+/* Тема "бумага и чернила": плоская, без теней, градиентов, скруглений и иконок. */
+:root {
+  --navy: #2b2620;
+  --navy-dark: #221e19;
+  --navy-hover: rgba(240, 230, 205, 0.07);
+  --navy-active: rgba(240, 230, 205, 0.12);
+  --navy-accent: #d9a441;
+  --primary: #8c2f1b;
+  --primary-hover: #8c2f1b;
+  --primary-soft: #ecdfc8;
+  --primary-border: #c9b48f;
+  --teal: #3d5a45;
+  --teal-soft: #e3e6d4;
+  --bg: #e6dfcf;
+  --surface: #f1ead9;
+  --surface-subtle: #e9e1cd;
+  --border: #b9ad93;
+  --border-light: #cfc5ab;
+  --text: #231f1a;
+  --muted: #5f5748;
+  --success: #3d5a45;
+  --success-bg: #dfe5cf;
+  --warning: #8a5a12;
+  --warning-bg: #efe0bb;
+  --danger: #8c2f1b;
+  --danger-bg: #ecd3c4;
+  --radius: 0;
+  --radius-sm: 0;
+}
+
+html, body {
+  font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+  font-size: 14.5px;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+h1, h2, h3, h4, .logo-title, .kpi-value, .modal-header h3 {
+  font-family: Cambria, "Times New Roman", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+*, *::before, *::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  transition: none !important;
+  animation-duration: 0s;
+}
+
+/* Боковые полоски убраны: акцент задаётся рамкой целиком */
+[class*="card"], [class*="stamp"], [class*="alert"], [class*="note"], [class*="remark"], [class*="timeline"] {
+  border-left-width: 1px !important;
+  border-left-color: var(--border) !important;
+}
+
+/* Без ховер-эффектов, кроме подчёркивания ссылок и кнопок */
+*:hover { transform: none !important; }
+a:hover, .btn:hover { text-decoration: underline; }
+.btn { border: 1px solid var(--text); font-weight: 600; letter-spacing: 0.01em; }
+.btn-primary { background: var(--primary); color: #f6efdd; border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary); }
+.btn-outline, .btn-ghost { background: transparent; color: var(--text); }
+.btn-outline:hover, .btn-ghost:hover { background: transparent; }
+.btn-success { background: var(--teal); border-color: var(--teal); color: #f6efdd; }
+
+input, select, textarea {
+  background: #f6f0e1;
+  border: 1px solid var(--text);
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 0; }
+
+table th { background: var(--surface-subtle); border-bottom: 2px solid var(--text); text-transform: none; }
+table td { border-bottom: 1px solid var(--border); }
+
+.auth-screen { background: var(--navy-dark); }
+.auth-shell { border: 2px solid var(--text); background: var(--surface); }
+.auth-brand { background: var(--navy); color: #efe6d0; }
+.feat-icon, .nav-ic, .search-icon { display: none; }
+.auth-feat { border-top: 1px solid rgba(240, 230, 205, 0.25); padding-top: 10px; }
+
+.sidebar { background: var(--navy); }
+.nav-item.active { background: var(--primary); color: #f6efdd; }
+
+.modal-backdrop { background: rgba(35, 31, 26, 0.7); }
+.modal-card { border: 2px solid var(--text); background: var(--surface); }
+
+.doc-preview-pre {
+  font-family: Cambria, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  background: #f6f0e1;
+  border: 1px solid var(--text);
+  padding: 22px 26px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+/* Скелетоны загрузки */
+.skel-block { padding: 18px 4px; display: grid; gap: 10px; }
+.skel {
+  display: block;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #d5cab0 0 24px, #ddd3ba 24px 48px) !important;
+  background-image: repeating-linear-gradient(90deg, #d5cab0 0 24px, #ddd3ba 24px 48px) !important;
+  background-size: 48px 14px;
+  animation: skel-shift 1.4s steps(12) infinite;
+  animation-duration: 1.4s !important;
+}
+.skel.w90 { width: 90%; } .skel.w75 { width: 75%; } .skel.w60 { width: 60%; } .skel.w40 { width: 40%; }
+@keyframes skel-shift { to { background-position: 48px 0; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none !important; } }
+
+.legal-links { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.legal-links a { color: var(--text); text-decoration: underline; margin-right: 14px; }
+.sidebar-legal { padding: 8px 18px; font-size: 12px; }
+.sidebar-legal a { color: #d9cfb6; margin-right: 10px; text-decoration: underline; }
+
+@media print {
+  body { background: #fff; }
+}
+
+/* ===== Лаконичность: меньше пояснений, плотнее отступы. Функции не затронуты. ===== */
+html, body { font-size: 13.5px; }
+.page-header p, .auth-subtitle, .auth-features, .logo-sub, .user-id-badge,
+.form-stack > p.muted, .auth-tab-body > p.muted, .kpi-sub, .nav-group-label { display: none !important; }
+.auth-shell { grid-template-columns: 0.7fr 1.3fr; max-width: 940px; }
+.auth-brand { padding: 24px; gap: 8px; }
+.auth-brand h1 { font-size: 16px; }
+.sidebar-nav { gap: 0; }
+.nav-item { padding: 7px 16px; font-size: 13px; }
+.sidebar-header { padding: 14px 16px; }
+.topbar { padding: 8px 20px; min-height: 0; }
+.view-container { padding: 18px 22px; }
+.page-header { margin-bottom: 12px; }
+.page-header h2 { font-size: 20px; margin: 0; }
+.card { padding: 14px 16px; margin-bottom: 12px; border-color: var(--border); }
+.card-title { font-size: 14px; margin-bottom: 8px; }
+.kpi-grid { gap: 8px; }
+.kpi-card { padding: 10px 12px; }
+.kpi-value { font-size: 22px; }
+.kpi-label { font-size: 12px; }
+table th, table td { padding: 6px 10px; font-size: 13px; }
+.badge, .chip, .app-num-pill { background: transparent !important; border: 1px solid currentColor; padding: 0 6px; font-weight: 600; font-size: 11.5px; }
+.btn { padding: 5px 12px; }
+.btn-sm { padding: 3px 9px; }
+.btn-lg { padding: 8px 16px; }
+.field { gap: 3px; }
+.field span { font-size: 12px; }
+.form-stack { gap: 10px; }
+.pipeline-bar { gap: 0; }
+.pipeline-step { padding: 8px 10px; }
+.pipeline-step-count { font-size: 12px; }
+.gen-doc-card, .remark-card, .sig-stamp { padding: 10px 12px; margin-bottom: 8px; }
+.modal-body { padding: 14px 16px; }
+.toast { font-size: 13px; }

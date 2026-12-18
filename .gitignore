@@ -1,0 +1,24 @@
+# Build output
+/build/
+*/build/
+/.gradle/
+*/.gradle/
+
+# Runtime data
+/storage/ncis_kve.db
+/storage/demo_keys/
+/storage/generated/
+/storage/uploads/
+/storage/*.db
+/scratch/
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs and local configuration
+*.log
+*.local

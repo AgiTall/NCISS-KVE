@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>НЦИС-КВЭ - Комплексная вневедомственная экспертиза</title>
+  <link rel="stylesheet" href="/static/styles.css?v=8" />
+  <link rel="stylesheet" href="/static/theme.css?v=8" />
+</head>
+<body>
+  <!-- ======================== ЭКРАН АВТОРИЗАЦИИ ПО ЭЦП ======================== -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div class="auth-brand-top">
+          <div class="brand-badge">НЦИС-КВЭ</div>
+          <div class="lang-switch">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="kz">ҚАЗ</button>
+          </div>
+        </div>
+        <h1 data-i18n="system_full_title">Негосударственная цифровая информационная система комплексной вневедомственной экспертизы</h1>
+        <p class="auth-subtitle" data-i18n="system_subtitle">Палата экспертных организаций / СРО · Республика Казахстан</p>
+
+        <div class="auth-features">
+          <div class="auth-feat">
+            <span class="feat-icon" data-icon="key-round" data-size="18"></span>
+            <div>
+              <strong data-i18n="feat_ecp_title">Вход и подписание ЭЦП (ФЛ и ЮЛ)</strong>
+              <span data-i18n="feat_ecp_desc">Поддержка ключей .p12/.pfx для физических (ИИН) и юридических лиц (БИН)</span>
+            </div>
+          </div>
+          <div class="auth-feat">
+            <span class="feat-icon" data-icon="workflow" data-size="18"></span>
+            <div>
+              <strong data-i18n="feat_flow_title">Сквозной цикл экспертизы</strong>
+              <span data-i18n="feat_flow_desc">Заявка (уникальный №) → Договор (ЭЦП) → В работе → АВР (ЭЦП)</span>
+            </div>
+          </div>
+          <div class="auth-feat">
+            <span class="feat-icon" data-icon="file-text" data-size="18"></span>
+            <div>
+              <strong data-i18n="feat_doc_title">Автоматизация документов и чек-лист</strong>
+              <span data-i18n="feat_doc_desc">Автогенерация Договоров, Заключений и АВР в Word (.docx) + настраиваемые документы</span>
+            </div>
+          </div>
+          <div class="auth-feat">
+            <span class="feat-icon" data-icon="landmark" data-size="18"></span>
+            <div>
+              <strong data-i18n="feat_iso_title">Раздельные базы и изоляция данных</strong>
+              <span data-i18n="feat_iso_desc">Отдельные базы Заказчиков и Исполнителей, единая поисковая система и аудит</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-auth-tab="demo" data-i18n="auth_tab_demo">Тестовые ЭЦП</button>
+          <button class="auth-tab" data-auth-tab="p12" data-i18n="auth_tab_p12">Загрузить ключ (.p12)</button>
+          <button class="auth-tab" data-auth-tab="register" data-i18n="auth_tab_register">Регистрация ЭЦП</button>
+        </div>
+
+        <!-- TAB 1: Быстрый вход по тестовым ЭЦП -->
+        <div id="auth-tab-demo" class="auth-tab-body active">
+          <p class="muted small" data-i18n="auth_demo_hint">
+            Выберите тестовый сертификат ЭЦП (Физ. лицо, Юр. лицо, Исполнитель или Администратор). Пароль всех тестовых ключей .p12: <code>123456</code>.
+          </p>
+          <div id="demo-keys-list" class="demo-keys-list"></div>
+        </div>
+
+        <!-- TAB 2: Реальная загрузка .p12/.pfx -->
+        <div id="auth-tab-p12" class="auth-tab-body">
+          <form id="p12-login-form" class="form-stack">
+            <div class="segmented" id="p12-entity-toggle">
+              <button type="button" class="seg-btn active" data-val="legal" data-i18n="entity_legal">Юридическое лицо (БИН)</button>
+              <button type="button" class="seg-btn" data-val="individual" data-i18n="entity_individual">Физическое лицо (ИИН)</button>
+            </div>
+            <div class="field">
+              <span data-i18n="p12_file_label">Файл ключа ЭЦП (.p12 / .pfx)</span>
+              <div class="file-clear-wrap">
+                <input type="file" id="p12-file-input" accept=".p12,.pfx" required />
+                <button type="button" class="file-clear hidden" id="p12-file-clear" title="Убрать файл" aria-label="Убрать файл">&times;</button>
+              </div>
+            </div>
+            <label class="field">
+              <span data-i18n="p12_pass_label">Пароль хранилища ключа</span>
+              <input type="password" id="p12-password-input" placeholder="Пароль ЭЦП (если ключ зашифрован)" />
+            </label>
+            <button type="submit" class="btn btn-primary btn-lg" data-i18n="btn_login_ecp">Войти по ЭЦП</button>
+          <button type="button" class="btn btn-outline" id="p12-inspect-btn">Показать данные сертификата</button>
+          <div id="p12-inspect-out" class="small"></div>
+            <p class="muted small" data-i18n="p12_tip">
+              Подсказка: вы можете скачать любой тестовый файл <code>.p12</code> на вкладке «Тестовые ЭЦП» и загрузить его сюда для проверки реальной криптографической верификации X.509.
+            </p>
+          </form>
+        </div>
+
+        <!-- TAB 3: Регистрация нового ФЛ / ЮЛ с выпуском ключа .p12 -->
+        <div id="auth-tab-register" class="auth-tab-body">
+          <form id="register-ecp-form" class="form-stack">
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="reg_entity_type">Тип лица</span>
+                <select id="reg-entity-type">
+                  <option value="individual">Физическое лицо (ИИН)</option>
+                  <option value="legal">Юридическое лицо (БИН)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span data-i18n="reg_account_kind">Категория</span>
+                <select id="reg-account-kind">
+                  <option value="customer">Заказчик</option>
+                  <option value="executor">Исполнитель (Экспертная орг.)</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="reg_fullname">ФИО владельца ЭЦП</span>
+                <input type="text" id="reg-fullname" placeholder="Иванов Иван Иванович" required />
+              </label>
+              <label class="field">
+                <span data-i18n="reg_iin">ИИН (12 цифр)</span>
+                <input type="text" id="reg-iin" maxlength="12" pattern="\d{12}" placeholder="900101300123" required />
+              </label>
+            </div>
+            <div id="reg-legal-fields" class="form-row-2 hidden">
+              <label class="field">
+                <span data-i18n="reg_org_name">Наименование организации</span>
+                <input type="text" id="reg-org-name" placeholder="ТОО «ПримерСтрой»" />
+              </label>
+              <label class="field">
+                <span data-i18n="reg_org_bin">БИН организации (12 цифр)</span>
+                <input type="text" id="reg-org-bin" maxlength="12" placeholder="200540012345" />
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field">
+                <span data-i18n="reg_region">Регион</span>
+                <input type="text" id="reg-region" value="г. Астана" />
+              </label>
+              <label class="field">
+                <span data-i18n="reg_password">Пароль нового ключа ЭЦП</span>
+                <input type="password" id="reg-password" value="123456" minlength="4" required />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" data-i18n="btn_register_ecp">Выпустить тестовую ЭЦП и войти</button>
+          </form>
+        </div>
+        <div class="legal-links"><a href="/static/offer.html" target="_blank">Оферта</a><a href="/static/privacy.html" target="_blank">Политика данных / Деректер саясаты</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== ОСНОВНОЙ ИНТЕРФЕЙС ПРИЛОЖЕНИЯ ======================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-mark">КВЭ</div>
+        <div>
+          <div class="logo-title">НЦИС-КВЭ</div>
+          <div class="logo-sub" data-i18n="logo_sub">СРО · Экспертиза РК</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-ic" data-icon="chart-no-axes-combined" data-size="18"></span>
+          <span data-i18n="nav_dashboard">Обзор и аналитика</span>
+        </button>
+        <button class="nav-item" data-view="applications">
+          <span class="nav-ic" data-icon="folder" data-size="18"></span>
+          <span data-i18n="nav_applications">Заявки и процесс</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <span class="nav-ic" data-icon="search" data-size="18"></span>
+          <span data-i18n="nav_search">Поисковая система</span>
+        </button>
+        <button class="nav-item" data-view="chat">
+          <span class="nav-ic" data-icon="messages-square" data-size="18"></span>
+          <span data-i18n="nav_chat">Чат по заявкам</span>
+          <span id="nav-badge-chat" class="nav-badge hidden">0</span>
+        </button>
+        <button class="nav-item" data-view="support">
+          <span class="nav-ic" data-icon="life-buoy" data-size="18"></span>
+          <span data-i18n="nav_support">Техподдержка</span>
+          <span id="nav-badge-support" class="nav-badge hidden">0</span>
+        </button>
+
+        <div class="nav-group-label" data-i18n="nav_group_db">Реестры и настройки</div>
+        <button class="nav-item" data-view="customers">
+          <span class="nav-ic" data-icon="users" data-size="18"></span>
+          <span data-i18n="nav_customers">База заказчиков</span>
+        </button>
+        <button class="nav-item" data-view="executors">
+          <span class="nav-ic" data-icon="building-2" data-size="18"></span>
+          <span data-i18n="nav_executors">База исполнителей</span>
+        </button>
+        <button class="nav-item" data-view="automation">
+          <span class="nav-ic" data-icon="settings" data-size="18"></span>
+          <span data-i18n="nav_automation">Документы и шаблоны</span>
+        </button>
+        <button class="nav-item" data-view="audit">
+          <span class="nav-ic" data-icon="shield-check" data-size="18"></span>
+          <span data-i18n="nav_audit">Портал и аудит</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-legal"><a href="/static/offer.html" target="_blank">Оферта</a><a href="/static/privacy.html" target="_blank">Политика данных</a></div>
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="sidebar-avatar">А</div>
+          <div class="user-meta">
+            <div class="user-name" id="sidebar-user-name">-</div>
+            <div class="user-role" id="sidebar-user-role">-</div>
+            <div class="user-id-badge" id="sidebar-user-id">-</div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn btn-ghost btn-sm" id="btn-switch-user" data-i18n="btn_switch_ecp">Сменить ЭЦП</button>
+          <button class="btn btn-ghost btn-sm" id="btn-logout" data-i18n="btn_logout">Выйти</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-search">
+          <span class="search-icon" data-icon="search" data-size="16"></span>
+          <input type="text" id="global-search-input" data-i18n-placeholder="search_placeholder" placeholder="Поиск по номеру заявки (КВЭ-2026-...), ИИН/БИН, заказчику, исполнителю, документу..." />
+          <button class="btn btn-outline btn-sm" id="global-search-btn" data-i18n="btn_find">Найти</button>
+        </div>
+        <div class="topbar-right">
+          <div class="ecp-pill" id="ecp-status-pill">ЭЦП активна</div>
+          <div class="lang-switch light">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="kz">ҚАЗ</button>
+          </div>
+          <button class="btn btn-outline btn-sm" id="topbar-support-btn"><span data-icon="life-buoy" data-size="15"></span><span data-i18n="btn_support">Поддержка</span></button>
+          <button class="btn btn-primary btn-sm" id="topbar-new-app-btn" data-i18n="btn_new_app">+ Новая заявка</button>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- ======================== МОДАЛЬНОЕ ОКНО ======================== -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">-</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Уведомления (Toast) -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/icons.js?v=8"></script>
+  <script src="/static/i18n.js?v=8"></script>
+  <script src="/static/app.js?v=8"></script>
+  <script src="/static/kz-dict.js?v=8"></script>
+  <script src="/static/kz-translate.js?v=8"></script>
+</body>
+</html>
